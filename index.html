@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Zuhriddin Premium Dental bemor menyusi">
+<title>Zuhriddin Premium Dental</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:light;font-family:system-ui,Segoe UI,sans-serif;color:#193b55;background:#f1f8fc;--accent:#075b85;--soft:#edf7fc}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(165deg,#fbfdff 12%,#eff8fd 55%,#e5f4fc);min-height:100vh}
+main{max-width:540px;margin:auto;padding:26px 16px max(22px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:14px;padding:12px 2px 23px}
+:root{--brand-gradient:linear-gradient(102deg,#0a4775 0%,#08638d 52%,#00729e 100%);--feature-gradient:linear-gradient(104deg,#095582,#086692 56%,#00749f)}
+header{justify-content:center}
+.logo-lockup{position:relative;display:block;overflow:hidden;width:min(100%,415px);aspect-ratio:2.14;margin:0;isolation:isolate;mix-blend-mode:multiply}
+.logo-lockup img{position:absolute;inset-inline:0;inset-block-start:-60%;width:100%;height:auto;pointer-events:none}
+.logo-symbol{clip-path:polygon(0 0,38% 0,38% 55%,100% 55%,100% 64%,0 64%);animation:logo-drift 5s ease-in-out infinite}
+.logo-title{clip-path:inset(34% 10% 45% 38%);animation:logo-drift 5s ease-in-out infinite}
+.logo-clinic{clip-path:inset(64% 19% 26% 22%);animation:logo-drift 5s 1.2s ease-in-out infinite}
+@keyframes logo-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.logo-lockup img{animation:none}}
+h2{font-size:14px;margin:0 0 9px;padding-left:3px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{font:inherit;color:#075b85;cursor:pointer;border:1px solid #d2e6f3;border-radius:13px;background:linear-gradient(106deg,#e7f4fc,#f4fbff);min-height:60px;text-align:left;display:flex;align-items:center;gap:9px;padding:10px;font-weight:700;font-size:13px;line-height:1.25}
+:is(h2,button:not(.featured) .label){background-image:var(--brand-gradient);background-clip:text;-webkit-text-fill-color:transparent}
+button svg{width:20px;height:20px;flex:none;color:#08709f}
+button.featured{background:var(--feature-gradient);color:white;border-color:transparent}
+button.featured svg{color:white}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:last-child{grid-column:1/-1}
+#status{min-height:1.3em;font-size:13px;color:#59678d;margin:12px 2px}
+@media(max-width:330px){nav{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 class="logo-lockup" aria-label="Zuhriddin Premium Dental Clinic">
+<img class="logo-symbol" src="clinic-logo.webp" alt="">
+<img class="logo-title" src="clinic-logo.webp" alt="">
+<img class="logo-clinic" src="clinic-logo.webp" alt="">
+</h1></header>
+<h2>Bemor menyusi</h2>
+<nav id="menu" aria-label="Bemor xizmatlari"></nav>
+<p id="status" aria-live="polite"></p>
+</main>
+<script>
+const entries = [
+  ['appointments','Qabulim','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 5-5"/>'],
+  ['book','Qabulga yozilish','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v6m-3-3h6"/>'],
+  ['payments','To‘lov va qarz','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/>'],
+  ['treatment','Davolash rejam','<path d="M12 5c-3-2-8-2-8 3 0 3 2 4 3 10 1 4 3 3 4-2h2c1 5 3 6 4 2 1-6 3-7 3-10 0-5-5-5-8-3Z"/>'],
+  ['prices','Narxlar','<path d="M3 4h9l9 9-8 8-10-9V4Z"/><circle cx="8" cy="8" r="1"/>'],
+  ['contact','Manzil va aloqa','<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'],
+  ['aftercare','Muolajadan keyin','<path d="M7 4H5v16h14V4h-2m-8-1h6v4H9zm3 7v7m-3-3.5h6"/>'],
+  ['question','Savol berish','<path d="M20 11a8 8 0 0 1-8 8H5l1-4a8 8 0 1 1 14-4Z"/><path d="M10 9a2 2 0 1 1 3 2c-1 .5-1 1-1 2m0 2h.01"/>'],
+  ['urgent','Shoshilinch yordam','<path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01"/>']
+];
+const telegram = window.Telegram?.WebApp;
+const status = document.querySelector('#status');
+telegram?.ready();
+telegram?.expand();
+if (telegram?.isVersionAtLeast('6.1')) telegram.setBackgroundColor('#f1f8fc');
+if (telegram?.isVersionAtLeast('6.9')) telegram.setHeaderColor('#f1f8fc');
+for (const [action, title, icon] of entries) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  if (action === 'book') button.className = 'featured';
+  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icon+'</svg>';
+  const label = document.createElement('span');
+  label.className = 'label';
+  label.textContent = title;
+  button.append(label);
+  button.onclick = () => {
+    // Claude, 2026-12-01: pastdagi tugmadan ochilsa sendData; ko'k «Меню» yoki oddiy havoladan ochilsa — bot havolasi (/start m_<amal>)
+    const link = 'https://t.me/zuxriddin_dental_bot?start=m_' + action;
+    const inApp = telegram?.platform && telegram.platform !== 'unknown';
+    if (inApp && !telegram.initData) {
+      try { telegram.sendData(JSON.stringify({action})); return; } catch (e) {}
+    }
+    if (inApp) { telegram.openTelegramLink(link); telegram.close(); return; }
+    window.location.href = link;
+  };
+  document.querySelector('#menu').append(button);
+}
+</script>
+</body>
+</html>
