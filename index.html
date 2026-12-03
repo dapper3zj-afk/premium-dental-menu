@@ -29,7 +29,7 @@ button svg{width:20px;height:20px;flex:none;color:#08709f}
 button.featured{background:var(--feature-gradient);color:white;border-color:transparent}
 button.featured svg{color:white}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button:last-child{grid-column:1/-1}
+button:last-child:nth-child(odd){grid-column:1/-1}
 #status{min-height:1.3em;font-size:13px;color:#59678d;margin:12px 2px}
 @media(max-width:330px){nav{grid-template-columns:1fr}}
 </style>
@@ -51,7 +51,7 @@ const entries = [
   ['book','Qabulga yozilish','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v6m-3-3h6"/>'],
   ['payments','To‘lov va qarz','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/>'],
   ['treatment','Davolash rejam','<path d="M12 5c-3-2-8-2-8 3 0 3 2 4 3 10 1 4 3 3 4-2h2c1 5 3 6 4 2 1-6 3-7 3-10 0-5-5-5-8-3Z"/>'],
-  ['prices','Narxlar','<path d="M3 4h9l9 9-8 8-10-9V4Z"/><circle cx="8" cy="8" r="1"/>'],
+  // «Narxlar» hozircha olib tashlangan (shifokor so'rovi, 2026-12-03)
   ['contact','Manzil va aloqa','<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'],
   ['aftercare','Muolajadan keyin','<path d="M7 4H5v16h14V4h-2m-8-1h6v4H9zm3 7v7m-3-3.5h6"/>'],
   ['question','Savol berish','<path d="M20 11a8 8 0 0 1-8 8H5l1-4a8 8 0 1 1 14-4Z"/><path d="M10 9a2 2 0 1 1 3 2c-1 .5-1 1-1 2m0 2h.01"/>'],
