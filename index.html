@@ -155,9 +155,9 @@ for (const [action, title, icon, sub] of entries) {
   if (action === 'register' && ME.b) {   // bot aytdi: bu odam bizning bemorimiz — ro'yxat taklifi o'rniga holati (shifokor so'rovi, 2026-12-05)
     const till = ME.g ? `${ME.g.slice(6, 8)}.${ME.g.slice(4, 6)}.${ME.g.slice(0, 4)}` : '';
     button.className = 'xmas' + (till ? '' : ' me');
-    button.setAttribute('aria-label', 'Siz bizning bemorimizsiz. Ma’lumotlaringizni ko‘rish va yangilash');
+    button.setAttribute('aria-label', 'Siz bizning bemorimizsiz. Bonus kartam va ma’lumotlarim');
     button.innerHTML = `<span class="rib-h"></span><span class="rib-v"></span>${till ? giftSVG('t', 'gift') : '<span class="okmark">✓</span>'}
-      <span class="t1">Siz bizning bemorimizsiz</span><span class="t2">Ma’lumotlaringizni ko‘rish va yangilash</span>` +
+      <span class="t1">Siz bizning bemorimizsiz</span><span class="t2">💳 Bonus kartam va ma’lumotlarim</span>` +
       (till ? `<span class="pct">🎁 ${till} gacha</span>` : '');
     if (till) {
       const g = document.createElement('span');
