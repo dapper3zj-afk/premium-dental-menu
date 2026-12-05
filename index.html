@@ -10,8 +10,9 @@
 :root{color-scheme:light;font-family:system-ui,Segoe UI,sans-serif;color:#193b55;background:#f3f9fb;--accent:#309fcf;--soft:#eef7fb}
 *{box-sizing:border-box}
 /* «Ko'k-oq — logotip rangi» mavzusi, dasturdagi kabi (shifokor so'rovi, 2026-12-05) */
-body{margin:0;background:radial-gradient(ellipse at 18% 8%,#e4f0f5 0,transparent 36%),radial-gradient(ellipse at 90% 92%,#e8f4f9 0,transparent 32%),#f3f9fb;min-height:100vh}
-main{max-width:540px;margin:auto;padding:26px 16px max(22px,env(safe-area-inset-bottom))}
+html{background:radial-gradient(ellipse at 18% 8%,#e4f0f5 0,transparent 36%),radial-gradient(ellipse at 90% 92%,#e8f4f9 0,transparent 32%),#f3f9fb;min-height:100%}
+body{margin:0;background:transparent;min-height:100vh}   /* fon html da — archa shoxlari (z-index:-1) ko'rinsin */
+main{max-width:540px;margin:auto;padding:40px 16px max(150px,env(safe-area-inset-bottom))}   /* pastda archa shoxlariga joy */
 header{display:flex;align-items:center;gap:14px;padding:12px 2px 23px}
 :root{--brand-gradient:linear-gradient(90deg,#309fcf,#53afd7 55%,#7fd1f4);--feature-gradient:linear-gradient(90deg,#2e98c6,#4fb3de 60%,#68c3ea)}
 header{justify-content:center}
@@ -33,6 +34,41 @@ button:active,button.pressed{background:var(--feature-gradient);color:white;bord
 button:active svg,button.pressed svg{color:white}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:last-child:nth-child(odd){grid-column:1/-1}
+/* 🎄 Yangi yil bezagi: butun oyna — ikki yonda archa shoxlari, tabiiy qor, sovg'a (shifokor so'rovi, 2026-12-05) */
+#fir{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.xmas{grid-column:1/-1;position:relative;overflow:hidden;min-height:112px;padding:16px 74px 16px 92px;border:0;color:#fff;display:block;text-align:left;
+  background:radial-gradient(120% 90% at 30% 0%,#e8384f 0,transparent 55%),radial-gradient(90% 120% at 100% 100%,#5c0414 0,transparent 60%),linear-gradient(160deg,#b10f28,#8a0a1f);
+  box-shadow:0 12px 28px #8a0a1f45,inset 0 1px 0 #ff8a9a66,inset 0 0 0 1.5px #e9c46a99}
+.xmas:active,.xmas.pressed{filter:brightness(.93);box-shadow:0 5px 14px #8a0a1f55,inset 0 0 0 2px #e9c46a}
+@media(hover:hover){.xmas:hover{box-shadow:0 0 0 2px #e9c46a,0 14px 30px #8a0a1f55}}
+.xmas .rib-v{position:absolute;top:0;bottom:0;right:40px;width:16px;background:linear-gradient(90deg,#8a6414,#e9c46a 22%,#fff3c4 45%,#c89a2c 70%,#7a5510);opacity:.95}
+.xmas .rib-h{position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;background:linear-gradient(#7a5510,#e9c46a 25%,#fff3c4 48%,#c89a2c 75%,#6e4b0c);opacity:.55}
+.xmas .gift{position:absolute;left:10px;bottom:10px;width:74px;height:auto;filter:drop-shadow(0 6px 6px #0006)}
+.xmas .t1{position:relative;z-index:2;display:block;font-size:17.5px;white-space:nowrap;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 4px #0005}
+.xmas .t2{position:relative;z-index:2;display:block;margin-top:4px;font-size:13px;font-weight:600;color:#ffeccc;line-height:1.3}
+.xmas .pct{display:inline-flex;align-items:center;gap:4px;margin-top:9px;position:relative;z-index:2;background:linear-gradient(#fffaf0,#ffe7a8);color:#9e0b22;font-weight:900;font-size:15px;border-radius:999px;padding:3px 12px;box-shadow:0 3px 8px #0004,inset 0 -1px 0 #d9a93c;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.xmas .giftbtn{position:absolute;z-index:3;right:12px;top:50%;margin-top:-30px;width:56px;height:60px;border-radius:14px;background:#ffffffee;display:grid;place-items:center;padding:4px 2px 2px;box-shadow:0 5px 12px #0005;animation:hop 2.8s ease-in-out infinite}
+.xmas .giftbtn svg{width:36px;height:auto}
+.xmas .giftbtn small{display:block;color:#9e0b22;font-size:9.5px;font-weight:800;line-height:1}
+@keyframes hop{0%,70%,100%{transform:translateY(0) rotate(0)}78%{transform:translateY(-7px) rotate(-4deg)}86%{transform:translateY(0) rotate(3deg)}}
+.xmas svg{color:inherit}
+/* sovg'a nima? — faqat 🎁 bosilganda chiqadi */
+#giftpop{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#0f2a3a73;padding:20px}
+#giftpop.on{display:grid}
+#giftpop .card{position:relative;max-width:340px;width:100%;background:linear-gradient(#fff,#fff8f0);border-radius:20px;padding:20px 20px 18px;text-align:center;box-shadow:0 24px 60px #0005;border-top:6px solid #b10f28;animation:popin .28s ease-out}
+@keyframes popin{from{transform:scale(.85) translateY(10px);opacity:0}}
+#giftpop .card svg{width:86px;height:auto;filter:drop-shadow(0 6px 6px #0003)}
+#giftpop h3{margin:6px 0 10px;color:#9e0b22;font-size:19px}
+#giftpop ul{list-style:none;margin:0 0 10px;padding:0;text-align:left}
+#giftpop li{display:flex;gap:10px;align-items:flex-start;margin:7px 0;padding:9px 11px;border-radius:12px;background:#fff1f1;color:#3b1d24;font-size:14px;line-height:1.35}
+#giftpop li b{color:#9e0b22}
+#giftpop li i{font-style:normal;font-size:18px;line-height:1.1}
+#giftpop p{margin:4px 0;color:#5a6470;font-size:12.5px;line-height:1.4}
+#giftpop .go{margin-top:12px;width:100%;justify-content:center;background:linear-gradient(160deg,#c8102e,#8a0a1f);color:#fff;border:0;min-height:48px;font-size:15px;box-shadow:0 8px 18px #8a0a1f44}
+#giftpop .x{position:absolute;right:8px;top:6px;min-height:0;border:0;background:none;font-size:24px;padding:4px 8px;color:#889}
+@media(prefers-reduced-motion:reduce){.xmas *{animation:none!important}}
 #status{min-height:1.3em;font-size:13px;color:#59678d;margin:12px 2px}
 @media(max-width:330px){nav{grid-template-columns:1fr}}
 </style>
@@ -47,6 +83,17 @@ button:last-child:nth-child(odd){grid-column:1/-1}
 <h2>Bemor menyusi</h2>
 <nav id="menu" aria-label="Bemor xizmatlari"></nav>
 <p id="status" aria-live="polite"></p>
+<div id="giftpop" role="dialog" aria-modal="true" aria-label="Yangi yil sovg‘asi"><div class="card">
+<button type="button" class="x" aria-label="Yopish">×</button>
+<span data-gift="pop"></span>
+<h3>Yangi yil sovg‘asi sizga!</h3>
+<ul>
+<li><i>🦷</i><span>Milklarni davolashga — <b>10% chegirma</b></span></li>
+<li><i>✨</i><span>Tish tozalash (chistka) — <b>1 marta bepul</b></span></li>
+</ul>
+<p>Ro‘yxatdan o‘tgan kuningizdan boshlab <b>30 kun</b> ichida klinikaga keling — sovg‘a shu muddatda amal qiladi.</p>
+<button type="button" class="go">🎄 Ro‘yxatdan o‘tish</button>
+</div></div>
 </main>
 <script>
 const entries = [
@@ -58,15 +105,38 @@ const entries = [
   ['contact','Manzil va aloqa','<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'],
   ['aftercare','Muolajadan keyin','<path d="M7 4H5v16h14V4h-2m-8-1h6v4H9zm3 7v7m-3-3.5h6"/>'],
   ['question','Savol berish','<path d="M20 11a8 8 0 0 1-8 8H5l1-4a8 8 0 1 1 14-4Z"/><path d="M10 9a2 2 0 1 1 3 2c-1 .5-1 1-1 2m0 2h.01"/>'],
-  ['urgent','Shoshilinch yordam','<path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01"/>']
+  ['urgent','Shoshilinch yordam','<path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01"/>'],
+  // ro'yxatdan o'tish — pastda, to'liq kenglikda (shifokor so'rovi, 2026-12-05)
+  ['register','Ro‘yxatdan o‘ting','<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8C10 4 6 4 7 7c.5 1.5 5 1 5 1Zm0 0c2-4 6-4 5-1-.5 1.5-5 1-5 1Z"/>','Yangi yil sovg‘asi sizni kutmoqda!']
 ];
+// tabiiy sovg'a qutisi: qizil quti, atlas oltin lenta, bant (soya va yaltiroq bilan)
+function giftSVG(id, cls = '') {
+  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><defs>
+    <linearGradient id="gb${id}" x1="0" x2="1"><stop offset="0" stop-color="#7d0a1d"/><stop offset=".35" stop-color="#d0172f"/><stop offset=".6" stop-color="#b10f28"/><stop offset="1" stop-color="#5e0614"/></linearGradient>
+    <linearGradient id="gl${id}" x1="0" x2="1"><stop offset="0" stop-color="#9a0d24"/><stop offset=".4" stop-color="#e43149"/><stop offset="1" stop-color="#7d0a1d"/></linearGradient>
+    <linearGradient id="gr${id}" x1="0" x2="1"><stop offset="0" stop-color="#8a6414"/><stop offset=".3" stop-color="#e9c46a"/><stop offset=".5" stop-color="#fff3c4"/><stop offset=".72" stop-color="#c89a2c"/><stop offset="1" stop-color="#6e4b0c"/></linearGradient>
+    <radialGradient id="gw${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#e2b54f"/><stop offset="1" stop-color="#8a6414"/></radialGradient></defs>
+    <ellipse cx="50" cy="94" rx="38" ry="4" fill="#000" opacity=".22"/>
+    <rect x="16" y="44" width="68" height="50" rx="3" fill="url(#gb${id})"/>
+    <rect x="16" y="44" width="68" height="6" fill="#000" opacity=".18"/>
+    <rect x="12" y="34" width="76" height="14" rx="3" fill="url(#gl${id})"/>
+    <rect x="12" y="34" width="76" height="3" rx="1.5" fill="#fff" opacity=".25"/>
+    <rect x="43" y="34" width="14" height="60" fill="url(#gr${id})"/>
+    <path d="M50 34C38 14 20 16 24 28c3 8 17 7 26 6Z" fill="url(#gw${id})" stroke="#8a6414" stroke-width=".8"/>
+    <path d="M50 34C62 14 80 16 76 28c-3 8-17 7-26 6Z" fill="url(#gw${id})" stroke="#8a6414" stroke-width=".8"/>
+    <path d="M30 24c5-3 12 2 17 9M70 24c-5-3-12 2-17 9" stroke="#8a6414" stroke-width="1.2" fill="none" opacity=".6"/>
+    <path d="M47 36 38 52l4-1 2 4 4-17ZM53 36l9 16-4-1-2 4-4-17Z" fill="url(#gr${id})"/>
+    <ellipse cx="50" cy="34" rx="6.5" ry="5" fill="url(#gw${id})" stroke="#8a6414" stroke-width=".8"/>
+    <ellipse cx="48" cy="32.5" rx="2.2" ry="1.4" fill="#fff" opacity=".7"/>
+    <path d="M20 50v40" stroke="#fff" stroke-width="2" opacity=".12"/></svg>`;
+}
 const telegram = window.Telegram?.WebApp;
 const status = document.querySelector('#status');
 telegram?.ready();
 telegram?.expand();
 if (telegram?.isVersionAtLeast('6.1')) telegram.setBackgroundColor('#f3f9fb');
 if (telegram?.isVersionAtLeast('6.9')) telegram.setHeaderColor('#f3f9fb');
-for (const [action, title, icon] of entries) {
+for (const [action, title, icon, sub] of entries) {
   const button = document.createElement('button');
   button.type = 'button';
   button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icon+'</svg>';
@@ -74,6 +144,17 @@ for (const [action, title, icon] of entries) {
   label.className = 'label';
   label.textContent = title;
   button.append(label);
+  if (action === 'register') {   // 🎄 bayramona tugma; sovg'a nimaligi faqat 🎁 bosilganda (shifokor so'rovi, 2026-12-05)
+    button.className = 'xmas';
+    button.setAttribute('aria-label', title + '. ' + sub + ' 10% bonus');
+    button.innerHTML = `<span class="rib-h"></span><span class="rib-v"></span>${giftSVG('t', 'gift')}
+      <span class="t1">${title}</span><span class="t2">${sub}</span><span class="pct">🎁 10% bonus</span>`;
+    const g = document.createElement('span');
+    g.className = 'giftbtn'; g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Sovg‘a nima?'); g.title = 'Sovg‘a nima?';
+    g.innerHTML = giftSVG('b') + '<small>Sovg‘a?</small>';
+    g.onclick = e => { e.stopPropagation(); document.querySelector('#giftpop').classList.add('on'); };
+    button.append(g);
+  }
   button.onclick = () => {
     document.querySelectorAll('#menu button.pressed').forEach(b => b.classList.remove('pressed'));
     button.classList.add('pressed');   // bosilgan tugma ko'k bo'lib turadi
@@ -88,6 +169,143 @@ for (const [action, title, icon] of entries) {
   };
   document.querySelector('#menu').append(button);
 }
+document.querySelector('#giftpop [data-gift]').outerHTML = giftSVG('p');
+const pop = document.querySelector('#giftpop');
+pop.onclick = e => { if (e.target === pop || e.target.closest('.x')) pop.classList.remove('on'); };
+pop.querySelector('.go').onclick = () => { pop.classList.remove('on'); document.querySelector('#menu .xmas').click(); };
+
+/* ---- 🎄 butun oyna: ikki yonda archa shoxlari + yaltirab tushayotgan qor; bosilgan joydan qor shamoldek suriladi ---- */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fir = Object.assign(document.createElement('canvas'), {id: 'fir'});
+  const snow = Object.assign(document.createElement('canvas'), {id: 'snow'});
+  fir.setAttribute('aria-hidden', 'true'); snow.setAttribute('aria-hidden', 'true');
+  document.body.prepend(fir); document.body.append(snow);
+  const fx = fir.getContext('2d'), sx = snow.getContext('2d');
+  let W = 0, H = 0, DPR = 1, branches = [], lights = [], flakes = [], gust = 0, sway = 0;
+  const R = (a, b) => a + Math.random() * (b - a);
+  // oldindan chizilgan qor parchasi rasmlari (tez ishlaydi)
+  const dot = (r, a) => { const c = document.createElement('canvas'), n = Math.ceil(r * 6) + 6; c.width = c.height = n; const g = c.getContext('2d');   // oq parcha + ko'kish soya: och fonda ham ko'rinadi
+    g.shadowColor = 'rgba(60,120,170,.55)'; g.shadowBlur = r * 1.6; g.shadowOffsetY = r * .3;
+    const gr = g.createRadialGradient(n / 2 - r * .3, n / 2 - r * .3, 0, n / 2, n / 2, r * 1.3); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(.7, `rgba(240,248,255,${a})`); gr.addColorStop(1, `rgba(215,235,250,${a * .6})`);
+    g.fillStyle = gr; g.beginPath(); g.arc(n / 2, n / 2, r * 1.3, 0, Math.PI * 2); g.fill(); return c; };
+  const crystal = () => { const c = document.createElement('canvas'), n = 40; c.width = c.height = n; const g = c.getContext('2d'); g.translate(n / 2, n / 2);
+    g.strokeStyle = '#fff'; g.lineCap = 'round'; g.shadowColor = 'rgba(50,110,165,.8)'; g.shadowBlur = 3;
+    for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -16); g.stroke();
+      g.lineWidth = 1.1; g.beginPath(); g.moveTo(0, -7); g.lineTo(-4, -11); g.moveTo(0, -7); g.lineTo(4, -11); g.moveTo(0, -11.5); g.lineTo(-3, -14.5); g.moveTo(0, -11.5); g.lineTo(3, -14.5); g.stroke(); }
+    return c; };
+  const SPR = [dot(1.3, 1), dot(2, 1), dot(2.8, .95)], CRY = crystal();
+
+  // ---- archa shoxi: novda, yon novdalar, ignalar (qoramtirdan och yashilga), ustida qor, o'yinchoq sharlar
+  function drawBranch(len, dir, seed, tilt) {
+    const pad = 40, c = document.createElement('canvas'), w = len + pad * 2, h = len * .75 + pad * 2;
+    c.width = w * DPR; c.height = h * DPR; const g = c.getContext('2d'); g.scale(DPR, DPR);
+    const ox = dir > 0 ? pad : w - pad, oy = h / 2;
+    let rnd = seed; const rr = (a, b) => { rnd = (rnd * 9301 + 49297) % 233280; return a + rnd / 233280 * (b - a); };
+    const twigs = [];
+    const twig = (x, y, ang, L, depth) => {
+      const pts = [], steps = Math.max(6, L / 6 | 0); let a = ang, px = x, py = y;
+      for (let i = 0; i <= steps; i++) { pts.push([px, py, a]); a += rr(-.03, .03) + (depth ? .004 : .006) * dir; px += Math.cos(a) * L / steps; py += Math.sin(a) * L / steps; }
+      twigs.push({pts, L, depth});
+      if (depth < 2) for (let i = 2; i < steps - 1; i += 2) { const p = pts[i], side = (i / 2) % 2 ? 1 : -1, k = 1 - i / steps;
+        twig(p[0], p[1], p[2] + side * rr(.55, .85), L * (depth ? .35 : .42) * (.45 + k * .7), depth + 1); }
+    };
+    twig(ox, oy, dir > 0 ? tilt + rr(-.05, .05) : Math.PI - tilt + rr(-.05, .05), len, 0);
+    // novdalar (jigarrang)
+    for (const t of twigs) { g.strokeStyle = t.depth ? '#5b3a1e' : '#4a2e17'; g.lineWidth = t.depth ? 1.4 : 3.2; g.beginPath(); t.pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+    // ignalar: avval orqa (qoramtir), keyin old (och) qavat
+    const greens = [['#0b3320', '#11402a', '#0f3a24'], ['#1d5e37', '#246b40', '#2d7a4a', '#3a8c58', '#4c9e66']];
+    for (const layer of [0, 1]) for (const t of twigs) {
+      const nl = (t.depth ? 12 : 15) * (layer ? 1 : 1.12);
+      t.pts.forEach(([x, y, a], i) => {
+        const tip = 1 - i / t.pts.length * .45;
+        for (const side of [-1, 1]) for (let k = 0; k < (layer ? 3 : 3); k++) {
+          const na = a + side * rr(.75, 1.25) + rr(-.12, .12) - (layer ? .25 * side : 0), L = nl * tip * rr(.75, 1.1);
+          g.strokeStyle = greens[layer][rr(0, greens[layer].length) | 0]; g.lineWidth = layer ? 1.25 : 1.5; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(na) * L * .5, y + Math.sin(na) * L * .5 + 1, x + Math.cos(na) * L, y + Math.sin(na) * L); g.stroke();
+        }
+      });
+    }
+    // qor: novdalarning ustida yumshoq qor bo'laklari
+    for (const t of twigs) t.pts.forEach(([x, y], i) => { if (i % 4 || rr(0, 1) < .6) return;   // qor kamroq, tabiiyroq
+      const r = rr(2, t.depth ? 3.6 : 5), gr = g.createRadialGradient(x - 1, y - 4, 0, x, y - 3, r * 1.4);
+      gr.addColorStop(0, 'rgba(255,255,255,.98)'); gr.addColorStop(.6, 'rgba(240,248,255,.85)'); gr.addColorStop(1, 'rgba(220,236,250,0)');
+      g.fillStyle = gr; g.beginPath(); g.ellipse(x, y - 3, r * 1.9, r * .6, rr(-.3, .3), 0, Math.PI * 2); g.fill(); });
+    // o'yinchoq sharlar (yaltiroq) va chiroqchalar joyi
+    const balls = [], cols = [['#ff5a6e', '#b10f28', '#5e0614'], ['#ffe7a0', '#d4a23a', '#7a5510'], ['#9fd8ff', '#2b7bc0', '#123f66']];
+    const main = twigs[0].pts;
+    for (const fr of [.45, .78]) { const p = main[(main.length * fr) | 0], x = p[0] + rr(-6, 6), y = p[1] + rr(16, 28), r = rr(7, 10), col = cols[rr(0, 3) | 0];
+      g.strokeStyle = '#c8a64a'; g.lineWidth = .8; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(x, y - r); g.stroke();
+      const gr = g.createRadialGradient(x - r * .35, y - r * .35, r * .1, x, y, r); gr.addColorStop(0, col[0]); gr.addColorStop(.55, col[1]); gr.addColorStop(1, col[2]);
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#d9b24f'; g.fillRect(x - 2.5, y - r - 3, 5, 4);
+      g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.ellipse(x - r * .35, y - r * .4, r * .28, r * .16, -.6, 0, Math.PI * 2); g.fill(); balls.push([x, y]); }
+    const lp = []; for (const t of twigs) if (t.depth === 1 && rr(0, 1) < .5) { const p = t.pts[t.pts.length - 2]; lp.push([p[0] - ox, p[1] - oy]); }
+    return {c, w, h, ox, oy, lights: lp};
+  }
+
+  function layout() {
+    DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    for (const cv of [fir, snow]) { cv.width = W * DPR; cv.height = H * DPR; }
+    // to'rt burchakdan chiqqan shoxlar: tepadagilari logotipni yopmaydi, pastdagilari tepaga qaragan
+    const spots = [[0, -14, 1, 11, .34, .5], [1, -6, -1, 23, .30, .55], [0, H + 6, 1, 67, .55, -.38], [1, H + 14, -1, 79, .5, -.42]];
+    branches = spots.map(([right, y, dir, seed, k, tilt]) => ({...drawBranch(Math.min(300, Math.max(120, W * k)), dir, seed, tilt), ax: right ? W + 6 : -6, ay: y, ph: Math.random() * 6}));
+    lights = []; branches.forEach((b, bi) => b.lights.forEach(p => lights.push({bi, x: p[0], y: p[1], ph: Math.random() * 6, col: ['255,214,120', '255,120,120', '150,220,255', '255,245,200'][Math.random() * 4 | 0]})));
+    const n = Math.round(Math.min(160, W * H / 5200));
+    flakes = Array.from({length: n}, () => newFlake(true));
+  }
+  function newFlake(any) {
+    const z = Math.random();   // chuqurlik: uzoqdagilari kichik va sekin
+    return {x: R(0, W), y: any ? R(0, H) : R(-30, -5), z, r: z < .5 ? 0 : z < .85 ? 1 : 2, cry: z > .93, vx: 0, vy: 0,
+            sp: .35 + z * 1.1, sw: R(.6, 1.6), ph: R(0, 6), tw: R(.6, 2.2), rot: R(0, 6), vr: R(-.02, .02)};
+  }
+  function drawFir(t) {
+    fx.setTransform(DPR, 0, 0, DPR, 0, 0); fx.clearRect(0, 0, W, H);
+    branches.forEach((b, i) => {
+      const a = Math.sin(t / 1400 + b.ph) * .018 + sway * (b.ax < 0 ? 1 : -1) * .06;
+      fx.save(); fx.translate(b.ax, b.ay); fx.rotate(a); fx.drawImage(b.c, -b.ox, -b.oy, b.w, b.h);
+      for (const l of lights) if (l.bi === i) { const k = .55 + .45 * Math.sin(t / 380 + l.ph); const gr = fx.createRadialGradient(l.x, l.y, 0, l.x, l.y, 9);
+        gr.addColorStop(0, `rgba(${l.col},${.95 * k})`); gr.addColorStop(.3, `rgba(${l.col},${.5 * k})`); gr.addColorStop(1, `rgba(${l.col},0)`); fx.fillStyle = gr; fx.fillRect(l.x - 9, l.y - 9, 18, 18); }
+      fx.restore();
+    });
+  }
+  function drawSnow(t) {
+    sx.setTransform(DPR, 0, 0, DPR, 0, 0); sx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      if (!still) {
+        f.vx *= .95; f.vy *= .95;   // shamol zarbasi asta so'nadi
+        f.x += Math.sin(t / 1000 * f.sw + f.ph) * .35 * (f.z + .4) + gust * (f.z + .3) + f.vx;
+        f.y += f.sp + f.vy; f.rot += f.vr + f.vx * .02;
+        if (f.y > H + 20) Object.assign(f, newFlake(false));
+        if (f.x < -30) f.x = W + 25; else if (f.x > W + 30) f.x = -25;
+      }
+      const tw = .55 + .45 * Math.sin(t / 1000 * f.tw + f.ph);   // yaltirash
+      sx.globalAlpha = (.45 + f.z * .55) * (.7 + .3 * tw);
+      if (f.cry) { const s = 9 + f.z * 7; sx.save(); sx.translate(f.x, f.y); sx.rotate(f.rot); sx.drawImage(CRY, -s, -s, s * 2, s * 2); sx.restore(); }
+      else { const sp = SPR[f.r], s = sp.width * (.75 + f.z * .4); sx.drawImage(sp, f.x - s / 2, f.y - s / 2, s, s); }
+      if (tw > .97 && f.z > .6) {   // ba'zan uchqun
+        sx.globalAlpha = .9; sx.strokeStyle = '#ffffff'; sx.shadowColor = 'rgba(60,120,170,.7)'; sx.shadowBlur = 2; sx.lineWidth = 1; const k = 5 + f.z * 4;
+        sx.beginPath(); sx.moveTo(f.x - k, f.y); sx.lineTo(f.x + k, f.y); sx.moveTo(f.x, f.y - k); sx.lineTo(f.x, f.y + k); sx.stroke(); sx.shadowBlur = 0;
+      }
+    }
+    sx.globalAlpha = 1;
+  }
+  // bosilgan joydan qor parchalari shamoldek chetga uchadi, shoxlar ham chayqaladi
+  addEventListener('pointerdown', e => {
+    const Rr = 190;
+    for (const f of flakes) { const dx = f.x - e.clientX, dy = f.y - e.clientY, d = Math.hypot(dx, dy) || 1;
+      if (d < Rr) { const k = (1 - d / Rr) * 9 * (.5 + f.z); f.vx += dx / d * k; f.vy += dy / d * k * .7 - 1; } }
+    gust += (e.clientX < W / 2 ? 1 : -1) * 1.2; sway += e.clientX < W / 2 ? .8 : -.8;
+  }, {passive: true, capture: true});
+  let last = 0;
+  function frame(t) {
+    gust *= .97; sway *= .96; gust += (Math.sin(t / 7000) * .25 - gust) * .002;
+    if (t - last > 15) { drawFir(t); drawSnow(t); last = t; }
+    if (!still) requestAnimationFrame(frame);
+  }
+  layout(); addEventListener('resize', () => { layout(); if (still) frame(0); });
+  still ? frame(0) : requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
